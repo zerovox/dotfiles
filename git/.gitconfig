@@ -63,7 +63,13 @@
 [credential]
 	helper =
 	helper = manager-core
+	helper = 
+	helper = /usr/local/share/gcm-core/git-credential-manager
 [advice]
 	detachedHead = false
 [gpg]
 	program = gpg_with_warning
+[credential "https://dev.azure.com"]
+	useHttpPath = true
+[credential "https://git.overleaf.com"]
+	provider = generic

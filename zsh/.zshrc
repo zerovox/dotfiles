@@ -181,6 +181,9 @@ function repo () {
   open "$url"
 }
 
+# bun completions
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
 # Source local additions
 if [[ -s ~/.zshrc-local ]]; then
   source ~/.zshrc-local

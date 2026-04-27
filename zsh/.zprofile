@@ -95,6 +95,11 @@ if [[ -s "$HOME/.bin" ]]; then
   path=("$HOME/.bin" $path)
 fi
 
+if [[ -s "$HOME/.bun/bin" ]]; then
+  export BUN_INSTALL="$HOME/.bun"
+  path=("$BUN_INSTALL/bin" $path)
+fi
+
 export PATH
 
 if [[ -s "$HOME/.orbstack/shell/init.zsh" ]]; then
