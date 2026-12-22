@@ -12,8 +12,6 @@
 
 - create:
     - ~/.local/bin
-    - ~/.config/kak
-    - ~/.config/kak/autoload
 
 - link:
     ~/.tmux.conf: tmux/.tmux.conf
@@ -26,7 +24,6 @@
     ~/.fzf.zsh: zsh/.fzf.zsh
     ~/.local/bin/utils: .bin
     ~/.scm_breeze: scm_breeze
-    ~/.config/kak/kakrc: kakoune/kakrc
     ~/.git.scmbrc: scm_breeze_config/.git.scmbrc
     ~/.scmbrc: scm_breeze_config/.scmbrc
     ~/Library/Application Support/Code/User/settings.json: vscode/settings.json
@@ -40,15 +37,6 @@
     - ["git clone --recursive https://github.com/sorin-ionescu/prezto.git \"${ZDOTDIR:-$HOME}/.zprezto\" || (cd \"${ZDOTDIR:-$HOME}/.zprezto\" ; git pull)"]
     - ["git clone https://github.com/callstack/zsh-auto-nvm-use.git \"${ZDOTDIR:-$HOME}/.zprezto/contrib/zsh-auto-nvm-use\" 2>/dev/null || true", Installing zsh-auto-nvm-use]
     - ["echo 'source \"${0:h}/zsh-auto-nvm-use.plugin.zsh\"' > \"${ZDOTDIR:-$HOME}/.zprezto/contrib/zsh-auto-nvm-use/init.zsh\"", Creating zprezto init.zsh wrapper for zsh-auto-nvm-use]
-
-- shell:
-    - "gco get --https https://github.com/atomrc/kakoune-typescript.git"
-    - "brew install kakoune"
-
-- link:
-    ~/.config/kak/autoload/typescript.kak: ../../atomrc/kakoune-typescript/typescript.kak
-    ~/.config/kak/autoload/autoload-std-lib: /usr/local/share/kak/autoload
-
 
 - shell:
     - "echo \"Manual steps required for: git, idea, vim, vscode, nvm, pnpm\""
