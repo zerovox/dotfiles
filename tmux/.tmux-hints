@@ -1,18 +1,46 @@
-prefix + y - copies text from the command line to clipboard.
-] - paste
+Prefix is ctrl-a. For the full list: prefix + ?
 
-prefix + ctrl-f - simple *f*ile search
-prefix + ctrl-g - jumping over *g*it status files (best used after git status command)
-prefix + ctrl-u - *u*rl search
-prefix + ctrl-d - number search (mnemonic d, as digit)
-prefix + ctrl-r - "*r*ails server" request search
+Panes
+    prefix + v / s          split right / below, in the same directory
+    prefix + h j k l        move left / down / up / right
+    prefix + a              last pane
+    prefix + enter          zoom or unzoom
+    prefix + q, or ctrl-q   show pane numbers (press one to jump to it)
+    ctrl + arrows           resize (no prefix)
+    prefix + + / =          main pane on top / on the left
+    prefix + ctrl-o         rotate panes
+    prefix + x              close pane
 
-prefix + tab - tree
+Windows
+    prefix + c              new
+    prefix + t / T          next / previous (also space or tab / backspace)
+    prefix + 1..9           go to window
+    prefix + ,              rename
+    prefix + w              pick from a tree of sessions and windows
 
-In tmux copy mode:
-    o - "open" a highlighted selection with the system default program. open for OS X or xdg-open for Linux.
-    [ - yank (or y)
+Sessions
+    prefix + d              detach
+    prefix + $              rename
 
-    Ctrl + y - copy and paste to command line
-    alt + y - copy to system clipbaord, paste to command line
+Copy and paste
+    prefix + [              copy mode (or scroll up)
+    prefix + ]              paste
+    prefix + y              copy the current command line
+    prefix + Y              copy the pane's directory
 
+    In copy mode:
+    v                       start selecting
+    y or enter              copy to the clipboard
+    Y                       copy and paste to the command line
+    alt-y                   both of the above
+    !                       copy without line breaks
+    o                       open the selection with the default app
+    ctrl-o                  open the selection in $EDITOR
+    / ? n                   search down / search up / next match
+    q                       leave copy mode
+
+Other
+    prefix + r              redraw
+    prefix + L              clear scrollback
+    prefix + I / U          install / update plugins
+    prefix + alt-u          remove plugins no longer in .tmux.conf

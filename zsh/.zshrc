@@ -50,16 +50,6 @@ alias hint='less ~/.tmux-hints'
 alias rsync='rsync --stats --progress'
 alias h='eval "$(history -1000 | cut -c 8- | fzf)"'
 
-function gac {
-  git diff --cached | llm 'Write a short plain text commit message for the following diff. It should have a single short message title, and additional bullets in the message body if relevant. Do not detail all technical changes, focus on the intention of the change. Removed TODOs may give hints to the indicate then intention of the changes. Return only the message, do not wrap the response in ticks. Avoid words like enhance and improve.' --no-stream > /tmp/gac.txt
-
-  vi /tmp/gac.txt
-
-  git commit -F /tmp/gac.txt
-
-  rm -f /tmp/gac.txt
-}
-
 [ -s "$HOME/.scm_breeze/scm_breeze.sh" ] && source "$HOME/.scm_breeze/scm_breeze.sh"
 
 function f {

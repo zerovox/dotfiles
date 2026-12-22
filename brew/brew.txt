@@ -1,1 +1,1 @@
-`brew bundle` to install all
+`./install` runs the Brewfile. It adds what is missing and upgrades nothing.
