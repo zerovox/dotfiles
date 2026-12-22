@@ -1,4 +1,5 @@
-t-sh-setup
+#!/bin/sh
+# Show how many bytes each file grew or shrank: git file-size-diff HEAD~1 HEAD
 args=$(git rev-parse --sq "$@")
 eval "git diff-tree -r $args" | {
   total=0

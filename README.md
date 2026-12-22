@@ -92,4 +92,4 @@ test/check.sh          # check this machine
 test/ubuntu.sh 24.04   # full install on a clean Ubuntu, needs Docker
 ```
 
-GitHub Actions runs the full install on macOS and both Ubuntu versions for every push to `main` and every pull request.
+GitHub Actions runs the full install on macOS and both Ubuntu versions for every push to `main`, every pull request, and weekly. Dependabot opens pull requests to update the submodules and actions.

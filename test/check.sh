@@ -28,6 +28,9 @@ done
 check "gco is loaded" "gco: function" "$(fresh 'whence -w gco' 2>/dev/null)"
 check "ctrl-r uses fzf" '"^R" fzf-history-widget' "$(fresh 'bindkey "^R"' 2>/dev/null)"
 
+check "branch names generate" yes \
+  "$([[ $(fresh branch-name-generator 2>/dev/null) =~ ^[a-z0-9_-]+-used-[a-z0-9-]+$ ]] && echo yes)"
+
 # The platform's own git settings are linked on macOS only
 case $(uname) in Darwin) expected=yes ;; *) expected=no ;; esac
 check "macOS git settings linked" "$expected" "$([[ -e ~/.gitconfig.os ]] && echo yes || echo no)"
