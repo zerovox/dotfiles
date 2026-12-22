@@ -38,11 +38,11 @@
 - shell:
     - ["[ \"$(uname)\" != Darwin ] || [ -f ~/Library/Preferences/com.knollsoft.Rectangle.plist ] || cp rectangle/com.knollsoft.Rectangle.plist ~/Library/Preferences/", Seeding Rectangle settings if there are none]
     - [git submodule update --init --recursive, Installing submodules]
-    - ["git clone --recursive https://github.com/sorin-ionescu/prezto.git \"${ZDOTDIR:-$HOME}/.zprezto\" || (cd \"${ZDOTDIR:-$HOME}/.zprezto\" ; git pull)"]
-    - ["if command -v brew >/dev/null; then brew bundle --no-upgrade --file=brew/Brewfile; else echo 'Warning: Homebrew not found, so the Brewfile was skipped'; fi", Installing Homebrew packages]
+    - ["if [ -d \"${ZDOTDIR:-$HOME}/.zprezto\" ]; then git -C \"${ZDOTDIR:-$HOME}/.zprezto\" pull; else git clone --recursive https://github.com/sorin-ionescu/prezto.git \"${ZDOTDIR:-$HOME}/.zprezto\"; fi", Installing prezto]
+    - ["case $(uname) in Darwin) brew bundle --no-upgrade --file=brew/Brewfile ;; *) apt/install.sh ;; esac", Installing packages]
     - ["[ -d ~/.tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm", Installing tmux plugin manager]
     - ["if command -v tmux >/dev/null; then ~/.tmux/plugins/tpm/bin/install_plugins; fi", Installing tmux plugins]
-    - ["command -v mise >/dev/null || if command -v brew >/dev/null; then brew install mise; else curl -fsSL https://mise.run | sh; fi", Installing mise]
+    - ["command -v mise >/dev/null || curl -fsSL https://mise.run | sh", Installing mise]
     - [mise install, Installing node and package managers]
     - [".bin/git-host-config || true", Generating per-host git config]
 

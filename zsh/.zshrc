@@ -193,6 +193,6 @@ fi
 
 # gco: clone and cd to git repositories. Keep this after scm_breeze, whose
 # gco alias (git checkout) it replaces.
-if command -v gco &> /dev/null; then
+if (( $+commands[gco] )); then  # not `command -v`, which also finds the gco alias
   eval "$(command gco init zsh)"
 fi

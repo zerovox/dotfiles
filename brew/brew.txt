@@ -1,1 +1,1 @@
-`./install` runs the Brewfile. It adds what is missing and upgrades nothing.
+`./install` runs the Brewfile on macOS and apt/install.sh on Ubuntu. Both add what is missing and upgrade nothing. Keep the two lists in step.

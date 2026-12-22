@@ -83,10 +83,6 @@ if [[ -s "/opt/homebrew/bin" ]]; then
   path=("/opt/homebrew/bin" "/opt/homebrew/sbin" $path)
 fi
 
-if [[ -s "/home/linuxbrew/.linuxbrew/bin" ]]; then
-  path=("/home/linuxbrew/.linuxbrew/bin" "/home/linuxbrew/.linuxbrew/sbin" $path)
-fi
-
 # mise shims, for shells and apps that don't run `mise activate` (see .zshrc)
 if [[ -d "$HOME/.local/share/mise/shims" ]]; then
   path=("$HOME/.local/share/mise/shims" $path)

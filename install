@@ -9,7 +9,7 @@ DOTBOT_BIN="bin/dotbot"
 BASEDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # On a new machine the shell config isn't loaded yet, so look for tools here too
-export PATH="${PATH}:${HOME}/.local/bin:/opt/homebrew/bin:/home/linuxbrew/.linuxbrew/bin"
+export PATH="${PATH}:${HOME}/.local/bin:/opt/homebrew/bin"
 
 cd "${BASEDIR}"
 git -C "${DOTBOT_DIR}" submodule sync --quiet --recursive
