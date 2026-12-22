@@ -3,17 +3,19 @@
 # ----------------------------------------------
 # - Set your preferred prefix for env variable file shortcuts.
 #   (I chose 'e' because it is easy to slide your finger to it from '$'.)
-export git_env_char="e"
+export GIT_ENV_CHAR="e"
 # - Max changed files before reverting to 'git status'. git_status_shortcuts() will be slower for lots of changed files.
-export gs_max_changes="150"
-# - When using the git_add_shorcuts() command, automatically invoke 'git rm' to remove deleted files?
-export ga_auto_remove="yes"
+export GS_MAX_CHANGES="150"
+# - When using the git_add_shortcuts() command, automatically invoke 'git rm' to remove deleted files?
+export GA_AUTO_REMOVE="yes"
 
 # - Set the following option to 'no' if you want to use your existing git aliases
 #   instead of overwriting them.
 #   Note: Bash tab completion will not be automatically set up for your aliases if you disable this option.
-export git_setup_aliases="yes"
+export GIT_SETUP_ALIASES="yes"
 
+# - Set the following option to 'yes' if you want to turn off shell completion setup
+# export GIT_SKIP_SHELL_COMPLETION="yes"
 
 # Git Index Config
 # ----------------------------------------------
@@ -22,7 +24,7 @@ export GIT_REPO_DIR="$HOME/code"
 # Add the full paths of any extra repos to GIT_REPOS, separated with ':'
 # e.g. "/opt/rails/project:/opt/rails/another project:$HOME/other/repo"
 export GIT_REPOS=""
-export git_status_command="git_status_shortcuts"
+export GIT_STATUS_COMMAND="git_status_shortcuts"
 # Alias
 git_index_alias="c"    # Switch to a repo in the (c)ode directory
 
@@ -107,6 +109,15 @@ git_whatchanged_alias="gwc"
 git_apply_alias="gapp"
 git_switch_alias="gsw"
 git_restore_alias="grt"
+git_worktree_alias="gwt"
+# Controls where `gwt add <name>` places the new worktree.
+#   ""           (default) - pass through to native `git worktree add`
+#   "sibling"              - create "<repo-basename>-<name>" next to the repo
+#   "/some/dir"            - create "/some/dir/<repo-basename>-<name>"
+# In all non-empty modes the new branch is named <name>.
+git_worktree_directory=""
+git_worktree_add_alias="gwta"
+git_worktree_remove_alias="gwtr"
 # Hub aliases (https://github.com/github/hub)
 git_pull_request_alias="gpr"
 
@@ -126,6 +137,6 @@ git_add_and_amend_commit_keys="\C-xz"     # CTRL+x, z
 # Expand numbered args for common shell commands
 shell_command_wrapping_enabled="true"
 # Here you can tweak the list of wrapped commands.
-scmb_wrapped_shell_commands="vim emacs gedit cat rm cp mv ln cd ls less subl code"
+scmb_wrapped_shell_commands=(vim emacs gedit cat rm cp mv ln cd ls less subl code)
 # Add numbered shortcuts to output of ls -l, just like 'git status'
 shell_ls_aliases_enabled="true"

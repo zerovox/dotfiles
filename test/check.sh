@@ -39,6 +39,16 @@ check "git commits, with lfs" "one" "$(
 )"
 rm -rf "$repo"
 
+# scm_breeze: numbered git status, whose numbers then work as arguments
+repo=$(mktemp -d)
+check "scm_breeze numbers files" "[1] a.txt" "$(
+  fresh "cd '$repo' && command git init -q && touch a.txt && gs >/dev/null; echo \"[1] \${e1:t}\"" 2>/dev/null
+)"
+check "scm_breeze expands numbers" "A  a.txt" "$(
+  fresh "cd '$repo' && gs >/dev/null; ga 1 >/dev/null; command git status --short" 2>/dev/null
+)"
+rm -rf "$repo"
+
 # A separate tmux server, so that a running one is left alone
 unset TMUX
 TMUX_TMPDIR=$(mktemp -d)

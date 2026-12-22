@@ -5,6 +5,3 @@
 [submodule "scm_breeze"]
 	path = scm_breeze
 	url = https://github.com/scmbreeze/scm_breeze
-[submodule "dotbot-brew"]
-	path = dotbot-brew
-	url = https://github.com/wren/dotbot-brew.git

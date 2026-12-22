@@ -1,9 +1,6 @@
 - defaults:
     link:
       relink: true
-    brewfile:
-      stdout: true
-      stderr: true
     shell:
       stdout: true
       stderr: true
@@ -38,7 +35,7 @@
 - shell:
     - ["[ \"$(uname)\" != Darwin ] || [ -f ~/Library/Preferences/com.knollsoft.Rectangle.plist ] || cp rectangle/com.knollsoft.Rectangle.plist ~/Library/Preferences/", Seeding Rectangle settings if there are none]
     - [git submodule update --init --recursive, Installing submodules]
-    - ["if [ -d \"${ZDOTDIR:-$HOME}/.zprezto\" ]; then git -C \"${ZDOTDIR:-$HOME}/.zprezto\" pull; else git clone --recursive https://github.com/sorin-ionescu/prezto.git \"${ZDOTDIR:-$HOME}/.zprezto\"; fi", Installing prezto]
+    - ["if [ -d \"${ZDOTDIR:-$HOME}/.zprezto\" ]; then cd \"${ZDOTDIR:-$HOME}/.zprezto\" && git pull && git submodule sync --quiet --recursive && git submodule update --init --recursive; else git clone --recursive https://github.com/sorin-ionescu/prezto.git \"${ZDOTDIR:-$HOME}/.zprezto\"; fi", Installing prezto]
     - ["case $(uname) in Darwin) brew bundle --no-upgrade --file=brew/Brewfile ;; *) apt/install.sh ;; esac", Installing packages]
     - ["[ $(uname) != Darwin ] || iterm2/setup.sh", Loading iTerm2 settings from this repo]
     - ["[ -d ~/.tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm", Installing tmux plugin manager]
@@ -48,5 +45,5 @@
     - [".bin/git-host-config || true", Generating per-host git config]
 
 - shell:
-    - "echo \"Manual steps required for: git (see git/git.txt)\""
+    - "echo \"Done. For per-machine and per-host git settings, see README.md\""
 
