@@ -41,6 +41,7 @@
     - ["[ -d ~/.tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm", Installing tmux plugin manager]
     - ["command -v mise >/dev/null || if command -v brew >/dev/null; then brew install mise; else curl -fsSL https://mise.run | sh; fi", Installing mise]
     - ["PATH=\"$HOME/.local/bin:$PATH\" mise install", Installing node and package managers]
+    - [".bin/git-host-config || true", Generating per-host git config]
 
 - shell:
     - "echo \"Manual steps required for: git (see git/git.txt)\""

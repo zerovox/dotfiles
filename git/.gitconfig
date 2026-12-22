@@ -65,3 +65,4 @@
 [include]
 	path = ~/.gitconfig.os
 	path = ~/.gitconfig.local
+	path = ~/.gitconfig.hosts

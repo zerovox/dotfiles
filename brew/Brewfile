@@ -69,4 +69,3 @@ cask "finicky"
 # brew "postgresql", restart_service: true
 # brew "postgis"
 # brew "postgresql@11"
-# cask "spotify"
