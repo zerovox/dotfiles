@@ -1,0 +1,10 @@
+# Linked to ~/.config/mise/config.toml. Not named config.toml here, because mise
+# would also load mise/config.toml as project config inside this repo.
+[tools]
+node = "24"
+pnpm = "latest"
+"npm:yarn" = "1"
+
+[settings]
+# Use the version in .nvmrc / .node-version when a project has one.
+idiomatic_version_file_enable_tools = ["node"]

@@ -38,8 +38,6 @@
 	excludesFile = ~/.gitignore
 	pager = delta
 	editor = nano
-[merge]
-    conflictstyle = diff3
 [delta]
     navigate = true
     # side-by-side = true
@@ -56,8 +54,6 @@
 	smudge = git-lfs smudge -- %f
 	required = true
 	process = git-lfs filter-process
-[init]
-    templatedir = ~/.git/templates
 [gco]
 	root = /Volumes/git
 [gco "github.com"]

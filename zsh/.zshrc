@@ -185,6 +185,10 @@ function repo () {
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # Source local additions
+if command -v mise &> /dev/null; then
+  eval "$(mise activate zsh)"
+fi
+
 if [[ -s ~/.zshrc-local ]]; then
   source ~/.zshrc-local
 fi

@@ -41,8 +41,7 @@ zstyle ':prezto:load' pmodule \
   'prompt' \
   'history-substring-search' \
   'git' \
-  'fasd' \
-  'zsh-auto-nvm-use'
+  'fasd'
 
 #
 # Autosuggestions

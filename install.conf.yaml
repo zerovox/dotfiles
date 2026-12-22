@@ -12,6 +12,7 @@
 
 - create:
     - ~/.local/bin
+    - ~/.config/mise
 
 - link:
     ~/.tmux.conf: tmux/.tmux.conf
@@ -30,14 +31,16 @@
     ~/Library/Application Support/Code/User/keybindings.json: vscode/keybindings.json
     ~/.gitconfig: git/.gitconfig
     ~/.gitignore: git/.gitignore
+    ~/.config/mise/config.toml: mise/global.toml
 
 - shell:
-    - [cp rectangle/com.knollsoft.Rectangle.plist ~/Library/Preferences/com.knollsoft.Rectangle.plist]
+    - ["[ -f ~/Library/Preferences/com.knollsoft.Rectangle.plist ] || cp rectangle/com.knollsoft.Rectangle.plist ~/Library/Preferences/", Seeding Rectangle settings if there are none]
     - [git submodule update --init --recursive, Installing submodules]
     - ["git clone --recursive https://github.com/sorin-ionescu/prezto.git \"${ZDOTDIR:-$HOME}/.zprezto\" || (cd \"${ZDOTDIR:-$HOME}/.zprezto\" ; git pull)"]
-    - ["git clone https://github.com/callstack/zsh-auto-nvm-use.git \"${ZDOTDIR:-$HOME}/.zprezto/contrib/zsh-auto-nvm-use\" 2>/dev/null || true", Installing zsh-auto-nvm-use]
-    - ["echo 'source \"${0:h}/zsh-auto-nvm-use.plugin.zsh\"' > \"${ZDOTDIR:-$HOME}/.zprezto/contrib/zsh-auto-nvm-use/init.zsh\"", Creating zprezto init.zsh wrapper for zsh-auto-nvm-use]
+    - ["[ -d ~/.tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm", Installing tmux plugin manager]
+    - ["command -v mise >/dev/null || brew install mise", Installing mise]
+    - [mise install, Installing node and package managers]
 
 - shell:
-    - "echo \"Manual steps required for: git, idea, vim, vscode, nvm, pnpm\""
+    - "echo \"Manual steps required for: git, idea, vim, vscode\""
 
