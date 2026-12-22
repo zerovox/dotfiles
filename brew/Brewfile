@@ -14,7 +14,7 @@ brew "mise"
 brew "ripgrep"
 brew "tmux"
 brew "tree"
-brew "zerovox/tap/gco"
+brew "zerovox/tap/gco", trusted: true
 
 cask "finicky"
 cask "git-credential-manager"

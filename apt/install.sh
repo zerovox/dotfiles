@@ -17,6 +17,12 @@ while read -r pkg; do
   [[ -z $pkg || $pkg == \#* ]] || installed "$pkg" || missing+=("$pkg")
 done <packages.txt
 
+# On a Wayland desktop, .bin/clip needs wl-copy. Look for installed sessions, not
+# just the current one, so that this also works over ssh.
+if [[ -n ${WAYLAND_DISPLAY:-} ]] || compgen -G '/usr/share/wayland-sessions/*.desktop' >/dev/null; then
+  installed wl-clipboard || missing+=(wl-clipboard)
+fi
+
 if (( ${#missing[@]} )); then
   echo "Installing: ${missing[*]}"
   apt_get update -qq

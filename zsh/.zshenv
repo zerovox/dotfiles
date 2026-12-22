@@ -17,7 +17,11 @@ export GOPATH=$HOME/go
 if [[ -s "/usr/libexec/java_home" ]]; then
   # JAVA_HOME
   export JAVA_VERSION=17
-  export JAVA_HOME=$(/usr/libexec/java_home)
+  # Fails when no Java is installed
+  if java_home=$(/usr/libexec/java_home 2> /dev/null); then
+    export JAVA_HOME=$java_home
+  fi
+  unset java_home
 fi
 
 if [[ -s "$HOME/.cargo/env" ]]; then

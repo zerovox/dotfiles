@@ -1,0 +1,32 @@
+name: Install
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GITHUB_TOKEN: ${{ github.token }} # for mise, which looks up versions on GitHub
+jobs:
+  ubuntu:
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ["24.04", "26.04"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: test/ubuntu.sh ${{ matrix.version }}
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: ./install
+      - run: test/check.sh
