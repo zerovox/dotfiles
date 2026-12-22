@@ -10,6 +10,13 @@ if [[ -s "${ZDOTDIR:-$HOME}/.zprezto/init.zsh" ]]; then
   source "${ZDOTDIR:-$HOME}/.zprezto/init.zsh"
 fi
 
+# Stop the prompt's background `git status` from taking .git/index.lock, which
+# makes concurrent git commands fail in large repos.
+if (( $+functions[prompt_sorin_async_git] )); then
+  functions[prompt_sorin_async_git]="local -x GIT_OPTIONAL_LOCKS=0
+${functions[prompt_sorin_async_git]}"
+fi
+
 # Customize to your needs...
 
 HISTSIZE=100000

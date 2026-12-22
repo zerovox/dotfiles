@@ -1,0 +1,105 @@
+#!/usr/bin/env node
+
+const { execSync } = require('child_process');
+const readline = require('readline');
+
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
+
+function prompt(question) {
+  return new Promise((resolve) => {
+    rl.question(question, (answer) => {
+      resolve(answer.trim());
+    });
+  });
+}
+
+function runCommand(command, description) {
+  console.log(`\n🔧 ${description}`);
+  console.log(`Running: ${command}`);
+  try {
+    execSync(command, { stdio: 'inherit' });
+  } catch (error) {
+    console.error(`❌ Command failed: ${command}`);
+    process.exit(1);
+  }
+}
+
+function getRepoWebUrl() {
+  try {
+    const remoteUrl = execSync('git remote get-url origin', { encoding: 'utf8' }).trim();
+    
+    // Handle SSH URLs (ssh://git@host/org/repo.git or git@host:org/repo.git)
+    if (remoteUrl.startsWith('ssh://git@') || remoteUrl.startsWith('git@')) {
+      const match = remoteUrl.match(/(?:ssh:\/\/)?git@([^\/]+)(?:\/|:)(.+)\.git$/);
+      if (match) {
+        const [, host, path] = match;
+        return `https://${host}/${path}`;
+      }
+    }
+    
+    // Handle HTTPS URLs
+    if (remoteUrl.startsWith('https://')) {
+      return remoteUrl.replace(/\.git$/, '');
+    }
+    
+    throw new Error('Unable to parse remote URL');
+  } catch (error) {
+    console.error('❌ Failed to get repository URL from git remote');
+    throw error;
+  }
+}
+
+async function main() {
+  console.log('🍒 Cherry-pick Workflow Automation\n');
+
+  // Get parameters from user
+  const releaseVersion = await prompt('Enter release version (e.g., 6.434.x): ');
+  const prNumber = await prompt('Enter PR number (e.g., 181574): ');
+  const gitHash = await prompt('Enter git hash to cherry-pick (e.g., 88e88ea): ');
+
+  const branchName = `ts/${releaseVersion}/cherry-pick-${prNumber}`;
+  const releaseRef = `release/${releaseVersion}`;
+
+  console.log('\n📋 Summary:');
+  console.log(`Release: ${releaseRef}`);
+  console.log(`New branch: ${branchName}`);
+  console.log(`Cherry-pick: ${gitHash}`);
+  console.log(`PR number: ${prNumber}`);
+
+  const confirm = await prompt('\nProceed? (y/N): ');
+  if (confirm.toLowerCase() !== 'y') {
+    console.log('Aborted.');
+    rl.close();
+    return;
+  }
+
+  try {
+    // Execute the workflow
+    runCommand(`git checkout ${releaseRef}`, `Checking out ${releaseRef}`);
+    runCommand(`git checkout -b ${branchName}`, `Creating new branch ${branchName}`);
+    runCommand(`git cherry-pick ${gitHash}`, `Cherry-picking ${gitHash}`);
+    runCommand('git push -u origin $(git rev-parse --abbrev-ref HEAD)', 'Pushing branch to origin');
+
+    // Open compare URL
+    const repoUrl = getRepoWebUrl();
+    const compareUrl = `${repoUrl}/compare/${releaseRef}...${branchName}`;
+    console.log(`\n🌐 Opening compare URL: ${compareUrl}`);
+    runCommand(`open "${compareUrl}"`, 'Opening GitHub compare page');
+
+    console.log('\n✅ Cherry-pick workflow completed successfully!');
+  } catch (error) {
+    console.error('❌ Workflow failed:', error.message);
+    process.exit(1);
+  } finally {
+    rl.close();
+  }
+}
+
+main().catch((error) => {
+  console.error('❌ Unexpected error:', error);
+  rl.close();
+  process.exit(1);
+});
