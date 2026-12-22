@@ -67,6 +67,10 @@ if [[ -s "$HOME/Library/pnpm" ]]; then
   path=("$HOME/Library/pnpm" $path)
 fi
 
+if [[ -s "$HOME/.local/share/pnpm" ]]; then
+  path=("$HOME/.local/share/pnpm" $path)
+fi
+
 if [[ -s "$HOME/.cargo/bin" ]]; then
   path=("$HOME/.cargo/bin" $path)
 fi
@@ -77,6 +81,10 @@ fi
 
 if [[ -s "/opt/homebrew/bin" ]]; then
   path=("/opt/homebrew/bin" "/opt/homebrew/sbin" $path)
+fi
+
+if [[ -s "/home/linuxbrew/.linuxbrew/bin" ]]; then
+  path=("/home/linuxbrew/.linuxbrew/bin" "/home/linuxbrew/.linuxbrew/sbin" $path)
 fi
 
 # mise shims, for shells and apps that don't run `mise activate` (see .zshrc)

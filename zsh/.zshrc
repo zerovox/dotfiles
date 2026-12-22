@@ -48,9 +48,17 @@ alias wgc='./node_modules/.bin/wizard generate changelog'
 alias tls='tree -shL 1'
 alias hint='less ~/.tmux-hints'
 alias rsync='rsync --stats --progress'
-alias note='touch ~/Notes/$(date +%F).txt && idea ~/Notes/$(date +%F).txt'
-alias ynote='touch ~/Notes/$(date -v-1d +%F).txt && idea ~/Notes/$(date -v-1d +%F).txt'
-alias wnote='touch ~/Notes/weekly-$(gdate -d last-monday +%F).txt && idea ~/Notes/weekly-$(gdate -d last-monday +%F).txt'
+# Open a dated note. Dates use zsh's strftime, as BSD and GNU `date` differ.
+zmodload zsh/datetime
+function _note { touch ~/Notes/$1.txt && idea ~/Notes/$1.txt }
+function _days_ago { strftime %F $(( EPOCHSECONDS - $1 * 86400 )) }
+function note { _note $(_days_ago 0) }
+function ynote { _note $(_days_ago 1) }
+function wnote {
+  # The last Monday before today
+  local days=$(( $(strftime %u $EPOCHSECONDS) - 1 ))
+  _note weekly-$(_days_ago $(( days ? days : 7 )))
+}
 alias notes='idea ~/Notes/'
 alias h='eval "$(history -1000 | cut -c 8- | fzf)"'
 
@@ -108,6 +116,11 @@ gcheck() {
 gcheckls() {
     git stash list | grep "checkpoint:"
 }
+
+# `open` is macOS only
+if ! command -v open &> /dev/null; then
+  function open { xdg-open "$@" &> /dev/null }
+fi
 
 # Print the web URL for a git remote (default: origin)
 function _git_web_url () {

@@ -1,6 +1,0 @@
-FrameSwitcher
-com.palantir.witchcraft.api.logging.idea
-palantir-java-format
-EclipseCodeFormatter
-CheckStyle-IDEA
-com.github.copilot

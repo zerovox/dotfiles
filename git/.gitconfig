@@ -5,10 +5,6 @@
 [user]
 	name = zerovox
 	email = 933064+zerovox@users.noreply.github.com
-[includeIf "gitdir:/Volumes/git/github.palantir.build/"]
-    path = /Volumes/git/github.palantir.build/.gitconfig
-[includeIf "gitdir:/Volumes/git/github.com/"]
-    path = /Volumes/git/github.com/.gitconfig
 [alias]
 	amend = commit --amend --no-edit
 	s = status
@@ -36,14 +32,14 @@
 	conflictstyle = zdiff3
 [core]
 	excludesFile = ~/.gitignore
-	pager = delta
+	pager = "if command -v delta >/dev/null; then exec delta; else exec less; fi"
 	editor = nano
 [delta]
     navigate = true
     # side-by-side = true
     line-numbers = true
 [interactive]
-    diffFilter = delta --color-only
+    diffFilter = "if command -v delta >/dev/null; then exec delta --color-only; else exec cat; fi"
 [diff]
     algorithm = histogram
     colorMoved = default
@@ -54,14 +50,8 @@
 	smudge = git-lfs smudge -- %f
 	required = true
 	process = git-lfs filter-process
-[gco]
-	root = /Volumes/git
 [gco "github.com"]
 	protocol = ssh
-[credential]
-	helper = manager-core
-	helper = 
-	helper = /usr/local/share/gcm-core/git-credential-manager
 [advice]
 	detachedHead = false
 [gpg]
@@ -70,3 +60,8 @@
 	provider = generic
 [credential "https://dev.azure.com"]
 	useHttpPath = true
+
+# Keep these last so they override the settings above. Missing files are ignored.
+[include]
+	path = ~/.gitconfig.os
+	path = ~/.gitconfig.local

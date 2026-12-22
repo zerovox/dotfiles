@@ -1,4 +1,4 @@
-.gitconfig -> ~/
-replace $EMAIL
-replace "$GH_ENTERPRISE_URL"
-check gco.root is where the git checkouts should be stored
+.gitconfig         shared settings, linked to ~/.gitconfig
+darwin.gitconfig   macOS settings, linked to ~/.gitconfig.os on macOS only
+~/.gitconfig.local untracked, for anything specific to one machine; overrides both
+                   e.g. gco.root (default ~/src) or credential.helper on Linux

@@ -27,20 +27,21 @@
     ~/.scm_breeze: scm_breeze
     ~/.git.scmbrc: scm_breeze_config/.git.scmbrc
     ~/.scmbrc: scm_breeze_config/.scmbrc
-    ~/Library/Application Support/Code/User/settings.json: vscode/settings.json
-    ~/Library/Application Support/Code/User/keybindings.json: vscode/keybindings.json
     ~/.gitconfig: git/.gitconfig
+    ~/.gitconfig.os:
+      path: git/darwin.gitconfig
+      if: '[ "$(uname)" = Darwin ]'
     ~/.gitignore: git/.gitignore
     ~/.config/mise/config.toml: mise/global.toml
 
 - shell:
-    - ["[ -f ~/Library/Preferences/com.knollsoft.Rectangle.plist ] || cp rectangle/com.knollsoft.Rectangle.plist ~/Library/Preferences/", Seeding Rectangle settings if there are none]
+    - ["[ \"$(uname)\" != Darwin ] || [ -f ~/Library/Preferences/com.knollsoft.Rectangle.plist ] || cp rectangle/com.knollsoft.Rectangle.plist ~/Library/Preferences/", Seeding Rectangle settings if there are none]
     - [git submodule update --init --recursive, Installing submodules]
     - ["git clone --recursive https://github.com/sorin-ionescu/prezto.git \"${ZDOTDIR:-$HOME}/.zprezto\" || (cd \"${ZDOTDIR:-$HOME}/.zprezto\" ; git pull)"]
     - ["[ -d ~/.tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm", Installing tmux plugin manager]
-    - ["command -v mise >/dev/null || brew install mise", Installing mise]
-    - [mise install, Installing node and package managers]
+    - ["command -v mise >/dev/null || if command -v brew >/dev/null; then brew install mise; else curl -fsSL https://mise.run | sh; fi", Installing mise]
+    - ["PATH=\"$HOME/.local/bin:$PATH\" mise install", Installing node and package managers]
 
 - shell:
-    - "echo \"Manual steps required for: git, idea, vim, vscode\""
+    - "echo \"Manual steps required for: git (see git/git.txt)\""
 

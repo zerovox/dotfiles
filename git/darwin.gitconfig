@@ -1,0 +1,10 @@
+# macOS only: linked to ~/.gitconfig.os, which .gitconfig includes.
+[includeIf "gitdir:/Volumes/git/github.palantir.build/"]
+	path = /Volumes/git/github.palantir.build/.gitconfig
+[includeIf "gitdir:/Volumes/git/github.com/"]
+	path = /Volumes/git/github.com/.gitconfig
+[gco]
+	root = /Volumes/git
+[credential]
+	helper = 
+	helper = /usr/local/share/gcm-core/git-credential-manager
