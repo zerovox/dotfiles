@@ -42,7 +42,7 @@
     - ["echo 'source \"${0:h}/zsh-auto-nvm-use.plugin.zsh\"' > \"${ZDOTDIR:-$HOME}/.zprezto/contrib/zsh-auto-nvm-use/init.zsh\"", Creating zprezto init.zsh wrapper for zsh-auto-nvm-use]
 
 - shell:
-    - "ghq get https://github.com/atomrc/kakoune-typescript.git"
+    - "gco get --https https://github.com/atomrc/kakoune-typescript.git"
     - "brew install kakoune"
 
 - link:

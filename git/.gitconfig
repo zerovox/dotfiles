@@ -58,10 +58,11 @@
 	process = git-lfs filter-process
 [init]
     templatedir = ~/.git/templates
-[ghq]
+[gco]
 	root = /Volumes/git
+[gco "github.com"]
+	protocol = ssh
 [credential]
-	helper =
 	helper = manager-core
 	helper = 
 	helper = /usr/local/share/gcm-core/git-credential-manager
@@ -69,7 +70,7 @@
 	detachedHead = false
 [gpg]
 	program = gpg_with_warning
-[credential "https://dev.azure.com"]
-	useHttpPath = true
 [credential "https://git.overleaf.com"]
 	provider = generic
+[credential "https://dev.azure.com"]
+	useHttpPath = true
