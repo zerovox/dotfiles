@@ -33,6 +33,7 @@ echo "== Again, now with a Wayland desktop"
 if command -v wl-copy; then echo "FAIL  wl-clipboard installed without Wayland"; exit 1; fi
 sudo mkdir -p /usr/share/wayland-sessions
 sudo touch /usr/share/wayland-sessions/ubuntu.desktop
+tmux -f /dev/null new-session -d # as if started before the config was installed
 ./install </dev/null >/tmp/again.log 2>&1 || { cat /tmp/again.log; exit 1; }
 command -v wl-copy >/dev/null || { echo "FAIL  wl-clipboard not installed"; exit 1; }
 echo "ok    second install adds: $(sed -n 's/^Installing: //p' /tmp/again.log)"

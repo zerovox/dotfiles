@@ -39,7 +39,8 @@
     - ["case $(uname) in Darwin) brew bundle --no-upgrade --file=brew/Brewfile ;; *) apt/install.sh ;; esac", Installing packages]
     - ["[ $(uname) != Darwin ] || iterm2/setup.sh", Loading iTerm2 settings from this repo]
     - ["[ -d ~/.tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm", Installing tmux plugin manager]
-    - ["if command -v tmux >/dev/null; then ~/.tmux/plugins/tpm/bin/install_plugins; fi", Installing tmux plugins]
+    # In its own tmux server, as one already running may not have loaded this config
+    - ["if command -v tmux >/dev/null; then dir=$(mktemp -d); env -u TMUX TMUX_TMPDIR=\"$dir\" ~/.tmux/plugins/tpm/bin/install_plugins; rc=$?; rm -rf \"$dir\"; exit $rc; fi", Installing tmux plugins]
     - ["command -v mise >/dev/null || curl -fsSL https://mise.run | sh", Installing mise]
     - [mise install, Installing node and package managers]
     - [".bin/git-host-config || true", Generating per-host git config]
