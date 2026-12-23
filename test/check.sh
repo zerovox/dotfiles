@@ -31,9 +31,10 @@ check "ctrl-r uses fzf" '"^R" fzf-history-widget' "$(fresh 'bindkey "^R"' 2>/dev
 check "branch names generate" yes \
   "$([[ $(fresh branch-name-generator 2>/dev/null) =~ ^[a-z0-9_-]+-used-[a-z0-9-]+$ ]] && echo yes)"
 
-# The platform's own git settings are linked on macOS only
+# These are linked on macOS only
 case $(uname) in Darwin) expected=yes ;; *) expected=no ;; esac
 check "macOS git settings linked" "$expected" "$([[ -e ~/.gitconfig.os ]] && echo yes || echo no)"
+check "Rex config linked" "$expected" "$([[ -e ~/.config/rex/init.lua ]] && echo yes || echo no)"
 
 repo=$(mktemp -d)
 check "global gitignore applies" ".DS_Store" "$(

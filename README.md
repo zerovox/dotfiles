@@ -40,7 +40,7 @@ Then open a new terminal. `./install` is safe to run again: it links config, add
 | `scm_breeze/`, `scm_breeze_config/` | [SCM Breeze](https://github.com/scmbreeze/scm_breeze): git aliases and numbered `git status` |
 | `git/` | git config |
 | `tmux/` | tmux config. `hint` shows the key bindings |
-| `iterm2/`, `rectangle/` | macOS app settings |
+| `iterm2/`, `rectangle/`, `rex/` | macOS app settings |
 | `.bin/` | Scripts, on the `PATH` |
 | `test/` | Tests for the install |
 
@@ -55,6 +55,8 @@ Then open a new terminal. `./install` is safe to run again: it links config, add
 **iTerm2:** it loads its settings from `iterm2/` and may offer to save changes there. Check the diff before committing, as this repo is public.
 
 **Rectangle:** its settings are only copied to a Mac that has none. To save new ones, copy `~/Library/Preferences/com.knollsoft.Rectangle.plist` to `rectangle/`.
+
+**Rex:** key bindings are in `rex/init.lua`. Run `rex config reload` after editing it. Theme and layout are in `rex/setup.sh`, which only sets ones a Mac doesn't have, so add new choices there by hand.
 
 ### git config
 

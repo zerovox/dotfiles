@@ -30,6 +30,10 @@
       path: git/darwin.gitconfig
       if: '[ "$(uname)" = Darwin ]'
     ~/.config/mise/config.toml: mise/global.toml
+    ~/.config/rex/init.lua:
+      path: rex/init.lua
+      create: true
+      if: '[ "$(uname)" = Darwin ]'
 
 - shell:
     - ["[ \"$(uname)\" != Darwin ] || [ -f ~/Library/Preferences/com.knollsoft.Rectangle.plist ] || cp rectangle/com.knollsoft.Rectangle.plist ~/Library/Preferences/", Seeding Rectangle settings if there are none]
@@ -37,6 +41,7 @@
     - ["if [ -d \"${ZDOTDIR:-$HOME}/.zprezto\" ]; then cd \"${ZDOTDIR:-$HOME}/.zprezto\" && git pull && git submodule sync --quiet --recursive && git submodule update --init --recursive; else git clone --recursive https://github.com/sorin-ionescu/prezto.git \"${ZDOTDIR:-$HOME}/.zprezto\"; fi", Installing prezto]
     - ["case $(uname) in Darwin) brew bundle --no-upgrade --file=brew/Brewfile ;; *) apt/install.sh ;; esac", Installing packages]
     - ["[ $(uname) != Darwin ] || iterm2/setup.sh", Loading iTerm2 settings from this repo]
+    - ["[ $(uname) != Darwin ] || rex/setup.sh", Seeding Rex settings that aren't set]
     - ["[ -d ~/.tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm", Installing tmux plugin manager]
     # In its own tmux server, as one already running may not have loaded this config
     - ["if command -v tmux >/dev/null; then dir=$(mktemp -d); env -u TMUX TMUX_TMPDIR=\"$dir\" ~/.tmux/plugins/tpm/bin/install_plugins; rc=$?; rm -rf \"$dir\"; exit $rc; fi", Installing tmux plugins]
