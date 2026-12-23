@@ -25,6 +25,27 @@ rex.bind("ctrl+a>down", "pane.focus", { direction = "down" })
 rex.bind("ctrl+a>up", "pane.focus", { direction = "up" })
 rex.bind("ctrl+a>right", "pane.focus", { direction = "right" })
 
+-- tmux's own default keys, which .tmux.conf doesn't list
+rex.bind("ctrl+a>x", "pane.close")
+rex.bind("ctrl+a>z", "pane.zoom")
+rex.bind("ctrl+a>o", "pane.focus_next")
+rex.bind("ctrl+a>shift+5", "pane.split", { direction = "right" }) -- %
+rex.bind("ctrl+a>shift+'", "pane.split", { direction = "down" }) -- "
+rex.bind("ctrl+a>shift+1", "pane.move_to_new_tab") -- !
+rex.bind("ctrl+a>shift+e", "pane.balance")
+rex.bind("ctrl+a>]", "pane.paste")
+rex.bind("ctrl+a>n", "client.tab.next")
+rex.bind("ctrl+a>p", "client.tab.previous")
+rex.bind("ctrl+a>,", "client.tab.rename")
+rex.bind("ctrl+a>shift+7", "client.tab.close") -- &
+for i = 1, 9 do
+  rex.bind("ctrl+a>" .. i, "client.tab.goto", { index = i })
+end
+rex.bind("ctrl+a>w", "pane.go_to")
+rex.bind("ctrl+a>shift+4", "session.rename") -- $
+rex.bind("ctrl+a>shift+9", "session.previous") -- (
+rex.bind("ctrl+a>shift+0", "session.next") -- )
+
 -- Resize, without the prefix
 rex.bind("ctrl+up", "pane.resize", { amount = 2, direction = "up" })
 rex.bind("ctrl+down", "pane.resize", { amount = 2, direction = "down" })
