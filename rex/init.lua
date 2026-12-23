@@ -20,6 +20,10 @@ rex.bind("ctrl+a>h", "pane.focus", { direction = "left" })
 rex.bind("ctrl+a>j", "pane.focus", { direction = "down" })
 rex.bind("ctrl+a>k", "pane.focus", { direction = "up" })
 rex.bind("ctrl+a>l", "pane.focus", { direction = "right" })
+rex.bind("ctrl+a>left", "pane.focus", { direction = "left" })
+rex.bind("ctrl+a>down", "pane.focus", { direction = "down" })
+rex.bind("ctrl+a>up", "pane.focus", { direction = "up" })
+rex.bind("ctrl+a>right", "pane.focus", { direction = "right" })
 
 -- Resize, without the prefix
 rex.bind("ctrl+up", "pane.resize", { amount = 2, direction = "up" })
