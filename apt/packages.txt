@@ -1,5 +1,7 @@
 # Ubuntu packages, installed by apt/install.sh. The macOS list is brew/Brewfile.
 curl
+direnv
+fd-find
 ffmpeg
 fzf
 gh
@@ -9,7 +11,9 @@ git-lfs
 golang-go
 graphviz
 jq
+moreutils
 ripgrep
 tmux
 tree
+wget
 zsh

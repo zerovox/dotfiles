@@ -1,6 +1,10 @@
 # macOS packages. The Ubuntu list is apt/packages.txt.
 # Run by ./install, or by hand: brew bundle --no-upgrade --file=brew/Brewfile
 
+brew "coreutils"
+brew "curl"
+brew "direnv"
+brew "fd"
 brew "ffmpeg"
 brew "fzf"
 brew "gh"
@@ -11,14 +15,19 @@ brew "go"
 brew "graphviz"
 brew "jq"
 brew "mise"
+brew "moreutils"
 brew "ripgrep"
 brew "tmux"
 brew "tree"
+brew "watch"
+brew "wget"
 brew "zerovox/tap/gco", trusted: true
 
 cask "finicky"
 cask "git-credential-manager"
+cask "handy"
 cask "jetbrains-toolbox"
+cask "music-decoy"
 
 # Skipped when already installed by hand, as Homebrew won't replace those.
 cask "1password" unless File.exist?("/Applications/1Password.app")

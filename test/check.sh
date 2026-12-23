@@ -22,7 +22,7 @@ fresh() {
 check "shell starts without errors" "" \
   "$(fresh true 2>&1 | grep -v "can't change option: zle")"
 
-for tool in delta ffmpeg fzf gh git git-lfs go jq mise node npm pnpm rg tmux tree yarn; do
+for tool in delta direnv fd ffmpeg fzf gh git git-lfs go jq mise node npm pnpm rg sponge tmux tree watch wget yarn; do
   check "$tool is installed" yes "$(fresh "whence -p $tool >/dev/null && echo yes" 2>/dev/null)"
 done
 check "gco is loaded" "gco: function" "$(fresh 'whence -w gco' 2>/dev/null)"
@@ -34,6 +34,12 @@ check "branch names generate" yes \
 # The platform's own git settings are linked on macOS only
 case $(uname) in Darwin) expected=yes ;; *) expected=no ;; esac
 check "macOS git settings linked" "$expected" "$([[ -e ~/.gitconfig.os ]] && echo yes || echo no)"
+
+repo=$(mktemp -d)
+check "global gitignore applies" ".DS_Store" "$(
+  cd "$repo" && git init -q 2>&1 && touch .DS_Store && git check-ignore .DS_Store
+)"
+rm -rf "$repo"
 
 repo=$(mktemp -d)
 check "git commits, with lfs" "one" "$(

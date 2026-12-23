@@ -29,6 +29,12 @@ if (( ${#missing[@]} )); then
   apt_get install -y -qq --no-upgrade "${missing[@]}"
 fi
 
+# Ubuntu names fd's command fdfind, as another package already had fd
+if [[ ! -e ~/.local/bin/fd ]] && command -v fdfind >/dev/null; then
+  mkdir -p ~/.local/bin
+  ln -s "$(command -v fdfind)" ~/.local/bin/fd
+fi
+
 # gco isn't in Ubuntu's repositories, but each release has a .deb
 if ! installed gco; then
   echo "Installing: gco"

@@ -69,6 +69,8 @@ Later files override earlier ones:
 
 `git host-config` generates the last one from the repos you have checked out. Repos from a host then also use `<gco root>/<host>/.gitconfig`, if you create it. `./install` runs this too, but run it again after cloning from a new host.
 
+**Global gitignore:** `./install` generates `~/.gitignore` from `git/.gitignore` and then `~/.gitignore.local`, which isn't tracked. Put one machine's ignores in the local file, and run `./install` again after editing either.
+
 ## Updating
 
 ```sh
