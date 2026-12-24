@@ -1,0 +1,41 @@
+# Packages that dotfiles-drift doesn't report, as they come with Ubuntu or depend
+# on the hardware. Patterns are allowed. For one machine's own packages, use
+# ~/.dotfiles-drift-ignore instead.
+
+# Boot, kernel and drivers
+efibootmgr
+grub-*
+linux-*
+nvidia-*
+shim-signed
+
+# Languages and input methods
+ibus-table-*
+language-pack-*
+libchewing3*
+libm17n-*
+libopencc*
+libotf*
+libpinyin*
+m17n-db
+wbritish
+
+# Ubuntu itself
+ubuntu-*
+wpasupplicant
+
+# Keys for other repositories
+*-archive-keyring
+
+# Snaps that come with Ubuntu, or that other snaps use
+desktop-security-center
+firefox
+firmware-updater
+gtk-common-themes
+kf6-*
+lxqt-support-*
+prompting-client
+snap-store
+snapd-desktop-integration
+gnome-[0-9]*
+mesa-[0-9]*

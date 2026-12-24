@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# Compare the packages installed on this machine with the ones in the dotfiles repo.
+# Changes nothing. Works with macOS's bash 3.2.
+#
+# To stop reporting a package on this machine only, add it to
+# ~/.dotfiles-drift-ignore: one name or pattern per line.
+set -euo pipefail
+export LC_ALL=C # so that sort and comm agree
+
+# -P because this is usually run through the ~/.local/bin/utils symlink
+cd -P "$(dirname "${BASH_SOURCE[0]}")/.."
+local_ignore=~/.dotfiles-drift-ignore
+
+# Print the first word of each line in the given files, without comments
+names() { awk '!/^[[:space:]]*(#|$)/ { print $1 }' "$@" | sort -u; }
+
+# Drop names on stdin that match a pattern in an ignore file
+without_ignored() {
+  local name pattern patterns
+  patterns=$(names apt/ignore.txt $([[ ! -f $local_ignore ]] || echo "$local_ignore"))
+  while read -r name; do
+    while read -r pattern; do
+      # Unquoted, so that it matches as a pattern
+      [[ $name != $pattern ]] || continue 2
+    done <<<"$patterns"
+    echo "$name"
+  done
+}
+
+found=0
+report() { # title, names
+  [[ -n $2 ]] || return 0
+  found=1
+  printf '%s\n' "$1"
+  printf '%s\n\n' "$2" | sed 's/^\(.\)/  \1/'
+}
+
+# Print each command's differences. Arguments: kind, file to edit, tracked, installed
+compare() {
+  report "$1 installed here but not in $2:" \
+    "$(comm -13 <(echo "$3") <(echo "$4") | without_ignored)"
+}
+
+if [[ $(uname) == Darwin ]]; then
+  brewfile() { sed -nE "s/^$1 \"([^\"]+)\".*/\1/p" brew/Brewfile | sort -u; }
+
+  formulae=$(brew list --formula --full-name -1 | sort -u)
+  compare "Homebrew formulae" brew/Brewfile "$(brewfile brew)" \
+    "$(brew leaves --installed-on-request | sort -u)"
+  compare "Homebrew casks" brew/Brewfile "$(brewfile cask)" "$(brew list --cask -1 | sort -u)"
+  # Not casks, as those may have been installed by hand
+  report "In brew/Brewfile but not installed here (run ./install):" \
+    "$(comm -23 <(brewfile brew) <(echo "$formulae"))"
+else
+  wanted=(apt/packages.txt)
+  if [[ -n ${WAYLAND_DISPLAY:-} ]] || compgen -G '/usr/share/wayland-sessions/*.desktop' >/dev/null; then
+    wanted+=(apt/desktop.txt)
+  fi
+
+  all=$(dpkg-query -W -f='${db:Status-Status} ${Package}\n' | sed -n 's/^installed //p' | sort -u)
+  # Packages with these priorities are part of the base system
+  optional=$(dpkg-query -W -f='${Priority} ${Package}\n' | sed -nE 's/^(optional|extra) //p' | sort -u)
+  manual=$(apt-mark showmanual | sed 's/:.*//' | sort -u)
+  compare "apt packages" "apt/packages.txt or apt/desktop.txt" \
+    "$( (names apt/packages.txt apt/desktop.txt; echo gco) | sort -u)" \
+    "$(comm -12 <(echo "$manual") <(echo "$optional"))"
+  report "In ${wanted[*]} but not installed here (run ./install):" \
+    "$(comm -23 <(names "${wanted[@]}") <(echo "$all"))"
+
+  if command -v snap >/dev/null; then
+    # The last column marks the snaps that are only there to support others
+    compare "Snaps" apt/snaps.txt "$(names apt/snaps.txt)" \
+      "$(snap list 2>/dev/null | awk 'NR > 1 && $NF !~ /base|snapd/ { print $1 }' | sort -u)"
+  fi
+  if command -v flatpak >/dev/null; then
+    compare "Flatpaks" "this repo" "" "$(flatpak list --app --columns=application | sort -u)"
+  fi
+fi
+
+if (( ! found )); then
+  echo "No differences."
+fi

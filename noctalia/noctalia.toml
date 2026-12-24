@@ -1,0 +1,391 @@
+# Noctalia v5 configuration
+# Ported from the Noctalia v4 config (~/.config/noctalia/settings.json, settingsVersion 59).
+# Validate after editing:  noctalia config validate
+# Apply without restart:   noctalia msg config-reload
+#
+# This file is in a public repo. Settings for one machine, such as the location
+# and wallpaper folder, go in ~/.config/noctalia/zz-local.toml, which overrides it.
+# Changes made in Noctalia's own settings are saved to
+# ~/.local/state/noctalia/settings.toml, which overrides both.
+
+# ---------------------------------------------------------------- theme
+[theme]
+source = "community"
+community_palette = "Seoul256 Hard"
+mode = "dark"
+
+[theme.templates]
+# Writes ~/.config/alacritty/themes/noctalia.toml
+enable_builtin_templates = true
+enable_community_templates = false
+builtin_ids = [ "alacritty" ]
+
+# ---------------------------------------------------------------- shell
+[shell]
+corner_radius_scale = 0.3
+polkit_agent = true
+font_family = "Ubuntu Sans"
+time_format = "{:%H:%M}"          # v4 location.use12hourFormat = false
+card_borders = true               # v4 ui.boxBorderEnabled
+popup_borders = true
+input_borders = true
+button_borders = true
+popup_shadows = false             # v4 general.enableShadows = false
+telemetry_enabled = false
+clipboard_enabled = false         # v4 appLauncher.enableClipboardHistory = false
+niri_overview_type_to_launch_enabled = true
+
+[shell.animation]
+enabled = true                    # v4 general.animationDisabled = false
+speed = 1.0
+
+[shell.launcher]
+app_grid = true                   # v4 appLauncher.viewMode = "grid"
+categories = true
+sort_by_usage = true
+compact = false
+show_icons = true
+
+[shell.panel]
+launcher_placement = "floating"
+launcher_position = "center"      # v4 appLauncher.position
+control_center_placement = "attached"
+session_placement = "floating"
+session_position = "center"       # v4 sessionMenu.position
+shadow = false
+transparency_mode = "glass"       # v4 general.enableBlurBehind + panelBackgroundOpacity
+
+[shell.mpris]
+blacklist = []
+
+# ---------------------------------------------------------------- session menu
+# v4 sessionMenu.powerOptions, keybind numbers preserved.
+# hibernate (was "3") and rebootToUefi (was "7") have no v5 action, so 3 and 7
+# are now unused.
+[shell.session]
+grid = false                      # v4 largeButtonsLayout = "single-row"
+show_shortcuts = true
+
+[[shell.session.actions]]
+action = "lock"
+shortcut = "1"
+countdown_seconds = 10.0
+enabled = true
+
+[[shell.session.actions]]
+action = "suspend"
+shortcut = "2"
+countdown_seconds = 10.0
+enabled = true
+
+[[shell.session.actions]]
+action = "reboot"
+shortcut = "4"
+countdown_seconds = 10.0
+enabled = true
+
+[[shell.session.actions]]
+action = "logout"
+shortcut = "5"
+countdown_seconds = 10.0
+enabled = true
+
+[[shell.session.actions]]
+action = "shutdown"
+shortcut = "6"
+countdown_seconds = 10.0
+enabled = true
+variant = "destructive"
+
+# ---------------------------------------------------------------- backdrop
+# NOT the v4 general.enableBlurBehind setting. In v5 the backdrop is a
+# full-screen blurred + tinted copy of the wallpaper painted behind every
+# window, permanently -- it hides the wallpaper entirely. v4's enableBlurBehind
+# only blurred panel backgrounds, which in v5 is [shell.panel].transparency_mode.
+[backdrop]
+enabled = false
+
+# ---------------------------------------------------------------- bar
+[bar]
+order = [ "default" ]
+
+[bar.default]
+position = "top"
+background_opacity = 0.93
+capsule = true                    # v4 bar.showCapsule
+capsule_opacity = 1.0
+radius = 4                        # v4 bar.frameRadius
+margin_edge = 4                   # v4 bar.marginVertical
+margin_ends = 4                   # v4 bar.marginHorizontal
+widget_spacing = 8
+concave_edge_corners = true       # v4 bar.outerCorners
+border_width = 0.0                # v4 bar.showOutline = false
+scale = 1.0
+auto_hide = false                 # v4 displayMode = "always_visible"
+reserve_space = true              # v4 enableExclusionZoneInset
+show_on_workspace_switch = true
+shadow = false
+start  = [ "launcher", "dropdown-term", "maximize-window", "cpu", "temp", "ram", "active_window", "bar", "shaders-bar" ]
+center = [ "workspaces" ]
+end    = [ "tray", "notifications", "battery", "volume", "brightness", "clock", "control-center" ]
+
+# v4 bar.rightClickAction = "controlCenter"
+[bar.default.dead_zone.actions]
+right = "panel-toggle control-center"
+
+# ---------------------------------------------------------------- bar widgets
+[widget.clock]
+type = "clock"
+format = "{:%H:%M %a, %b %d}"     # v4 "HH:mm ddd, MMM dd"
+vertical_format = "{:%H %M - %d %m}"
+tooltip_format = "{:%H:%M %a, %b %d}"
+
+# v4 SystemMonitor showed CPU usage, CPU temp and memory. In v5 each stat is
+# its own sysmon widget; cpu/temp/ram are built-in instances.
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+
+[widget.temp]
+type = "sysmon"
+stat = "cpu_temp"
+
+[widget.ram]
+type = "sysmon"
+stat = "ram_used"
+
+[widget.active_window]
+type = "active_window"
+max_length = 145.0                # v4 maxWidth
+title_scroll = "on_hover"         # v4 scrollingMode = "hover"
+
+[widget.media]
+type = "media"
+max_length = 145.0
+art_size = 16.0
+title_scroll = "on_hover"
+
+[widget.workspaces]
+type = "workspaces"
+pill_scale = 0.6                  # v4 pillSize
+focused_color = "primary"
+occupied_color = "secondary"
+empty_color = "secondary"
+
+[widget.tray]
+type = "tray"
+hide_passive = true
+
+[widget.battery]
+type = "battery"
+display_mode = "graphic"          # v4 "graphic-clean"
+
+[widget.volume]
+type = "volume"
+device = "output"
+
+[widget.volume.actions]
+# v4 audio.volumeStep = 5, Volume widget middleClickCommand
+scroll_up = "volume-up 5"
+scroll_down = "volume-down 5"
+middle = "exec pwvucontrol || pavucontrol"
+
+# Mouse equivalent of Ctrl+Shift+Return in ~/.config/umbriel/config.toml, for
+# when that chord can't be sent (e.g. over JetKVM).
+[widget.dropdown-term]
+type = "custom_button"
+glyph = "terminal"
+tooltip = "Toggle dropdown terminal"
+
+[widget.dropdown-term.actions]
+left = "exec umbriel msg scratchpad-toggle dropdown"
+
+# Mouse equivalent of Mod+M: focused window fills everything below the bar.
+[widget.maximize-window]
+type = "custom_button"
+glyph = "maximize"
+tooltip = "Maximize / restore focused window"
+
+[widget.maximize-window.actions]
+left = "exec umbriel msg window-toggle-maximize-to-edges"
+
+# From the plugins enabled below
+[widget.bar]
+type = "noctalia/umbriel-companion:bar"
+
+[widget.shaders-bar]
+type = "barrulus/umbriel-shaders:shaders-bar"
+
+[widget.brightness]
+type = "brightness"
+
+[widget.brightness.actions]
+# v4 brightness.brightnessStep = 5
+scroll_up = "brightness-up 5"
+scroll_down = "brightness-down 5"
+
+# ---------------------------------------------------------------- control center
+# v4 controlCenter.shortcuts (left then right).
+# NoctaliaPerformance has no v5 equivalent and was dropped.
+[control_center]
+show_session_button = true
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "wallpaper"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "power_profile"
+
+[[control_center.shortcuts]]
+type = "caffeine"
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[control_center.calendar]
+show_events_card = true           # v4 location.showCalendarEvents
+show_week_numbers = false
+
+# ---------------------------------------------------------------- dock
+[dock]
+enabled = true
+auto_hide = true                  # v4 dock.displayMode = "auto_hide"
+position = "bottom"
+background_opacity = 0.46
+active_monitor_only = true        # v4 dock.onlySameOutput
+show_dots = true
+# v5 defaults this to true, which keeps an ~96px strip reserved at the bottom
+# even while the dock is hidden. v4 had no dock exclusion zone.
+reserve_space = false
+shadow = true
+border = "on_surface_variant"
+concave_edge_corners = false
+radius = 20
+margin_edge = 8
+main_axis_padding = 21
+item_spacing = 26
+launcher_position = "start"
+magnification = false
+magnification_scale = 1.0
+pinned = [ "firefox_firefox", "com.prusa3d.PrusaSlicer" ]
+
+# ---------------------------------------------------------------- weather
+# Set the location in zz-local.toml
+[location]
+auto_locate = false
+
+[weather]
+enabled = true
+effects = true
+unit = "metric"                   # v4 location.useFahrenheit = false
+
+[calendar]
+enabled = true
+
+# ---------------------------------------------------------------- audio / brightness
+[audio]
+enable_overdrive = false
+enable_sounds = false             # v4 audio.volumeFeedback = false
+
+[brightness]
+enable_ddcutil = false
+
+# ---------------------------------------------------------------- night light
+[nightlight]
+enabled = false
+force = false
+temperature_day = 6500
+temperature_night = 4000
+
+# ---------------------------------------------------------------- notifications & OSD
+[notification]
+enable_daemon = true
+position = "top_right"
+background_opacity = 1.0
+layer = "overlay"                 # v4 notifications.overlayLayer = true
+
+[osd]
+enabled = true
+position = "top_right"
+background_opacity = 1.0
+
+# ---------------------------------------------------------------- lock screen & idle
+[lockscreen]
+enabled = true
+lock_before_suspend = true        # v4 general.lockOnSuspend
+blur_intensity = 0.0              # v4 general.lockScreenBlur = 0
+
+# Lock after 11 min idle; screen off after 10 min idle, or 5 s once locked.
+# Suspend intentionally left off.
+[idle]
+behavior_order = [ "lock", "lock-and-suspend", "screen-off" ]
+
+[idle.behavior.lock]
+action = "lock"
+enabled = true
+timeout = 660.0
+
+[idle.behavior.screen-off]
+action = "screen_off"
+enabled = true
+timeout = 600.0
+locked_timeout = 5.0
+
+[idle.behavior.lock-and-suspend]
+enabled = false
+timeout = 1800.0
+
+# ---------------------------------------------------------------- desktop widgets
+[desktop_widgets]
+enabled = false
+
+# ---------------------------------------------------------------- monitoring thresholds
+[battery]
+warning_threshold = 20            # v4 systemMonitor.batteryWarningThreshold
+
+[system.monitor]
+enabled = true
+cpu_usage_activity_threshold = 80.0
+cpu_usage_critical_threshold = 90.0
+cpu_temp_activity_threshold = 80.0
+cpu_temp_critical_threshold = 90.0
+gpu_usage_activity_threshold = 80.0
+gpu_usage_critical_threshold = 90.0
+gpu_temp_activity_threshold = 80.0
+gpu_temp_critical_threshold = 90.0
+ram_pct_activity_threshold = 80.0
+ram_pct_critical_threshold = 90.0
+swap_pct_activity_threshold = 80.0
+swap_pct_critical_threshold = 90.0
+disk_used_pct_activity_threshold = 80.0
+disk_used_pct_critical_threshold = 90.0
+
+# ---------------------------------------------------------------- wallpaper
+[wallpaper]
+enabled = true
+# Set the directory in zz-local.toml
+fill_mode = "fit"
+transition_duration = 1500.0
+edge_smoothness = 0.05
+transition_on_startup = true      # v4 skipStartupTransition = false
+per_monitor_directories = false
+transition = [ "fade", "disc", "stripes", "wipe", "honeycomb" ]
+
+[wallpaper.automation]
+enabled = true
+interval_seconds = 300            # v4 randomIntervalSec
+order = "random"                  # v4 wallpaperChangeMode
+
+# ---------------------------------------------------------------- plugins
+[plugins]
+enabled = [ "noctalia/umbriel-companion", "barrulus/umbriel-shaders" ]
+auto_update = "none"              # v4 plugins.autoUpdate = false

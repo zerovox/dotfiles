@@ -22,7 +22,7 @@ fresh() {
 check "shell starts without errors" "" \
   "$(fresh true 2>&1 | grep -v "can't change option: zle")"
 
-for tool in delta direnv fd ffmpeg fzf gh git git-lfs go jq mise node npm pnpm rg sponge tmux tree watch wget yarn; do
+for tool in delta direnv fd ffmpeg fzf gh git git-lfs go jq mise ncdu node npm pnpm rg sponge tldr tmux tree vim watch wget yarn; do
   check "$tool is installed" yes "$(fresh "whence -p $tool >/dev/null && echo yes" 2>/dev/null)"
 done
 check "gco is loaded" "gco: function" "$(fresh 'whence -w gco' 2>/dev/null)"

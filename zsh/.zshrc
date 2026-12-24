@@ -67,7 +67,7 @@ if [[ -s ~/.fzf.zsh ]]; then
     if command -v fzf &> /dev/null
     then
         # If we found fzf, rebind fasd alias to use fzf
-        unalias j
+        unalias j 2> /dev/null
         function j {
           cd $(fasd -l -R $1 | fzf)
         }
@@ -185,6 +185,11 @@ function repo () {
 # Source local additions
 if command -v mise &> /dev/null; then
   eval "$(mise activate zsh)"
+fi
+
+# Load a project's .envrc on cd
+if command -v direnv &> /dev/null; then
+  eval "$(direnv hook zsh)"
 fi
 
 if [[ -s ~/.zshrc-local ]]; then

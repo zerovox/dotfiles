@@ -34,29 +34,42 @@ Then open a new terminal. `./install` is safe to run again: it links config, add
 | --- | --- |
 | `install.conf.yaml` | Everything `./install` does, run by [dotbot](https://github.com/anishathalye/dotbot) |
 | `brew/Brewfile` | macOS packages and apps |
-| `apt/` | Ubuntu packages, plus `gco` from its latest release |
+| `apt/` | Ubuntu packages, plus `gco` from its latest release. `desktop.txt` and `snaps.txt` are only for machines with a Wayland desktop |
 | `mise/global.toml` | Default Node, pnpm and Yarn versions, managed by [mise](https://mise.jdx.dev) |
 | `zsh/` | zsh, using [Prezto](https://github.com/sorin-ionescu/prezto) |
 | `scm_breeze/`, `scm_breeze_config/` | [SCM Breeze](https://github.com/scmbreeze/scm_breeze): git aliases and numbered `git status` |
 | `git/` | git config |
 | `tmux/` | tmux config. `hint` shows the key bindings |
 | `iterm2/`, `rectangle/`, `rex/` | macOS app settings |
+| `umbriel/`, `noctalia/` | Linux desktop: [Umbriel](https://docs.noctalia.dev/umbriel/) compositor and [Noctalia](https://docs.noctalia.dev) shell |
 | `.bin/` | Scripts, on the `PATH` |
 | `test/` | Tests for the install |
 
 ## Making changes
 
-**Packages:** add tools to both `brew/Brewfile` and `apt/packages.txt`.
+**Packages:** add tools to both `brew/Brewfile` and `apt/packages.txt`, and Linux desktop apps to `apt/desktop.txt` or `apt/snaps.txt`. `dotfiles-drift` lists what a machine has that isn't tracked here, and the reverse. To hide one machine's own packages, list them in `~/.dotfiles-drift-ignore`, which isn't tracked.
 
 **Node:** a project's `.nvmrc` or `.node-version` wins over the default in `mise/global.toml`.
 
-**Machine-specific shell config:** put it in `~/.zshrc-local`, which isn't tracked.
+**Machine-specific shell config:** put it in `~/.zshrc-local`, or `~/.zlogin-local` for things to show once at login. Neither is tracked.
 
 **iTerm2:** it loads its settings from `iterm2/` and may offer to save changes there. Check the diff before committing, as this repo is public.
 
 **Rectangle:** its settings are only copied to a Mac that has none. To save new ones, copy `~/Library/Preferences/com.knollsoft.Rectangle.plist` to `rectangle/`.
 
 **Rex:** key bindings are in `rex/init.lua`. Run `rex config reload` after editing it. Theme and layout are in `rex/setup.sh`, which only sets ones a Mac doesn't have, so add new choices there by hand.
+
+**Noctalia:** changes made in its settings window go to `~/.local/state/noctalia/settings.toml`, which overrides `noctalia/noctalia.toml`. Copy ones worth sharing into the tracked file by hand. Put the location and wallpaper folder in `~/.config/noctalia/zz-local.toml`, which isn't tracked:
+
+```toml
+[location]
+address = "City, Region"
+
+[wallpaper]
+directory = "/home/me/Pictures/Wallpapers"
+```
+
+Noctalia and Umbriel need Ubuntu 26.04 or later. `./install` skips them on older versions.
 
 ### git config
 

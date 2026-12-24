@@ -35,6 +35,17 @@
       create: true
       if: '[ "$(uname)" = Darwin ]'
 
+# Wayland desktops only
+- link:
+    ~/.config/umbriel/config.toml:
+      path: umbriel/config.toml
+      create: true
+      if: 'ls /usr/share/wayland-sessions/*.desktop >/dev/null 2>&1'
+    ~/.config/noctalia/noctalia.toml:
+      path: noctalia/noctalia.toml
+      create: true
+      if: 'ls /usr/share/wayland-sessions/*.desktop >/dev/null 2>&1'
+
 - shell:
     - ["[ \"$(uname)\" != Darwin ] || [ -f ~/Library/Preferences/com.knollsoft.Rectangle.plist ] || cp rectangle/com.knollsoft.Rectangle.plist ~/Library/Preferences/", Seeding Rectangle settings if there are none]
     - [git submodule update --init --recursive, Installing submodules]

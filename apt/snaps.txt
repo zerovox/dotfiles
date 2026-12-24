@@ -1,0 +1,3 @@
+# Snaps for machines with a Wayland desktop, installed by apt/install.sh.
+# Each line is a name, then any options for `snap install`.
+intellij-idea-ultimate --classic

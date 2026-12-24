@@ -12,8 +12,11 @@ golang-go
 graphviz
 jq
 moreutils
+ncdu
 ripgrep
+tealdeer
 tmux
 tree
+vim
 wget
 zsh

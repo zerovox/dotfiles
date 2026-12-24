@@ -1,0 +1,262 @@
+# Umbriel config, migrated from ~/.config/niri/config.kdl
+# Reference: https://docs.noctalia.dev/umbriel/   Check: umbriel config validate
+
+# ==============================================================================
+# General
+
+[general]
+autostart = ["noctalia"]   # niri: spawn-at-startup "noctalia" "--daemon"
+show_cheatsheet = false    # niri: hotkey-overlay { skip-at-startup }
+
+# ==============================================================================
+# Input
+
+[input.keyboard]
+numlock_toggle = true
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+# ==============================================================================
+# Layout: dwindle tiling instead of niri's scrolling columns
+
+[layout]
+mode = "dwindle"
+gap = 3
+extent_presets = [0.333, 0.5, 0.667]
+
+[layout.struts]
+top = -1
+bottom = -3
+
+[layout.dwindle]
+# preserve_split = true     # keep each split's direction once created
+# new_toward_cursor = true  # new window opens on the half nearer the pointer
+
+# ==============================================================================
+# Appearance
+
+[appearance]
+border_width = 1
+corner_radius = 3
+
+# Close/maximize buttons on windows that don't draw their own title bar.
+# (Minimize only exists for floating windows.)
+[appearance.title_bar]
+mode = "on"
+button_glyph = "always"
+
+[appearance.blur]
+radius = 3
+
+[appearance.shadow]
+enabled = true
+softness = 30
+offset_x = 0
+offset_y = 5
+
+[colors]
+shadow = "#00000077"
+
+# ==============================================================================
+# Dropdown terminal (replaces ~/.config/niri/scripts/niri-dropdown-term)
+# Ctrl+Shift+Return toggles it; launches it if it isn't running; closing it
+# means the next toggle relaunches. tmux keeps the session across relaunches.
+
+[[scratchpad]]
+name = "dropdown"
+spawn_when_empty = "alacritty --class dropdown-terminal -e tmux new-session -A -s dropdown"
+hide_when_empty = true
+capture_launches = false   # apps launched while the dropdown is open go to the workspace
+
+[[window_rule]]
+match.app_id = "^dropdown-terminal$"
+default_scratchpad = "dropdown"
+default_floating = true
+default_floating_size = { width = 1.0, height = 1.0 }
+default_position = { x = 0, y = 0, anchor = "top_left" }
+corner_radius = 0
+title_bar = "off"
+
+# ==============================================================================
+# Keybinds (this table replaces Umbriel's built-in set)
+
+[keybinds]
+"Mod+Shift+Slash" = "cheatsheet-toggle"
+
+# Apps and shell
+"Mod+T" = { action = "spawn alacritty", repeat = false }
+"Ctrl+Shift+Return" = { action = "scratchpad-toggle dropdown", repeat = false, allow_when_inhibited = true }
+"Super+Alt+S" = { action = "spawn pkill orca || exec orca", allow_when_locked = true, repeat = false }
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod+S" = "spawn noctalia msg panel-toggle control-center"
+"Mod+Comma" = "spawn noctalia msg settings-toggle"
+"Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
+
+# Media, volume, brightness (through Noctalia so its OSD shows)
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioStop" = { action = "spawn playerctl stop", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# Screenshots (Noctalia)
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Ctrl+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+
+# Overview and windows
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+V" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+C" = "window-center"
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+
+# Dwindle: flip the split direction of the focused pair; resize
+"Mod+R" = { action = "layout-toggle-split", repeat = false }
+"Mod+Minus" = "window-modify-primary-extent -0.05"
+"Mod+Equal" = "window-modify-primary-extent +0.05"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.05"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.05"
+# (Mod + right-drag resizes in every layout)
+
+# Focus windows
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+
+# Move windows within the layout
+"Mod+Ctrl+Left" = "window-move-left"
+"Mod+Ctrl+Down" = "window-move-down"
+"Mod+Ctrl+Up" = "window-move-up"
+"Mod+Ctrl+Right" = "window-move-right"
+"Mod+Ctrl+H" = "window-move-left"
+"Mod+Ctrl+J" = "window-move-down"
+"Mod+Ctrl+K" = "window-move-up"
+"Mod+Ctrl+L" = "window-move-right"
+
+# Monitors
+"Mod+Shift+Left" = "output-focus-left"
+"Mod+Shift+Down" = "output-focus-down"
+"Mod+Shift+Up" = "output-focus-up"
+"Mod+Shift+Right" = "output-focus-right"
+"Mod+Shift+H" = "output-focus-left"
+"Mod+Shift+J" = "output-focus-down"
+"Mod+Shift+K" = "output-focus-up"
+"Mod+Shift+L" = "output-focus-right"
+"Mod+Shift+Ctrl+Left" = "window-move-to-output-left"
+"Mod+Shift+Ctrl+Down" = "window-move-to-output-down"
+"Mod+Shift+Ctrl+Up" = "window-move-to-output-up"
+"Mod+Shift+Ctrl+Right" = "window-move-to-output-right"
+"Mod+Shift+Ctrl+H" = "window-move-to-output-left"
+"Mod+Shift+Ctrl+J" = "window-move-to-output-down"
+"Mod+Shift+Ctrl+K" = "window-move-to-output-up"
+"Mod+Shift+Ctrl+L" = "window-move-to-output-right"
+
+# Workspaces (dynamic, vertical, like niri)
+"Mod+Page_Down" = "workspace-next"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+U" = "workspace-next"
+"Mod+I" = "workspace-previous"
+"Mod+Ctrl+Page_Down" = "window-move-to-workspace-next"
+"Mod+Ctrl+Page_Up" = "window-move-to-workspace-previous"
+"Mod+Ctrl+U" = "window-move-to-workspace-next"
+"Mod+Ctrl+I" = "window-move-to-workspace-previous"
+"Mod+Shift+Page_Down" = "workspace-move-down"
+"Mod+Shift+Page_Up" = "workspace-move-up"
+"Mod+Shift+U" = "workspace-move-down"
+"Mod+Shift+I" = "workspace-move-up"
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+WheelDown" = { action = "window-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = { action = "window-move-to-workspace-previous", cooldown_ms = 150 }
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+Ctrl+1" = "window-move-to-workspace 1"
+"Mod+Ctrl+2" = "window-move-to-workspace 2"
+"Mod+Ctrl+3" = "window-move-to-workspace 3"
+"Mod+Ctrl+4" = "window-move-to-workspace 4"
+"Mod+Ctrl+5" = "window-move-to-workspace 5"
+"Mod+Ctrl+6" = "window-move-to-workspace 6"
+"Mod+Ctrl+7" = "window-move-to-workspace 7"
+"Mod+Ctrl+8" = "window-move-to-workspace 8"
+"Mod+Ctrl+9" = "window-move-to-workspace 9"
+
+# Session
+"Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+Shift+E" = { action = "session-quit", repeat = false }
+"Ctrl+Alt+Delete" = { action = "session-quit", repeat = false }
+"Mod+Shift+P" = { action = "dpms-off", repeat = false }
+
+# ==============================================================================
+# Window rules
+
+# Blur windows over the cached wallpaper blur (Umbriel default)
+[[window_rule]]
+blur = true
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+# niri had this disabled; uncomment to hide password managers from screen capture
+# [[window_rule]]
+# match.app_id = ["^org[.]keepassxc[.]KeePassXC$", "^org[.]gnome[.]World[.]Secrets$"]
+# block_capture = true
+
+# ==============================================================================
+# Layer rules (Noctalia blur, Umbriel defaults)
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.5
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"
+
+[include.optional]
+files = ["noctalia-shaders.toml"]

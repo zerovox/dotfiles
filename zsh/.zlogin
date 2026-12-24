@@ -13,3 +13,8 @@
     zcompile "$zcompdump"
   fi
 } &!
+
+# Source local additions
+if [[ -s ~/.zlogin-local ]]; then
+  source ~/.zlogin-local
+fi

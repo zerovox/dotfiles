@@ -1,0 +1,9 @@
+# Ubuntu packages for machines with a Wayland desktop, installed by apt/install.sh.
+# It also sets up the repositories for the ones that aren't in Ubuntu's.
+1password
+alacritty
+mullvad-vpn
+noctalia
+umbriel
+# Used by .bin/clip
+wl-clipboard
